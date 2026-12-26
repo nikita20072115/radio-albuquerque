@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Radio Albuquerque — Listen Together Invite</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(640px circle at 50% 30%, rgba(255,51,102,0.22), transparent 65%),
+        radial-gradient(480px circle at 15% 85%, rgba(99,102,241,0.16), transparent 68%),
+        #07070b;
+      color: #f6f2f1;
+    }
+    .card {
+      width: 100%; max-width: 420px; padding: 32px 28px; border-radius: 28px; text-align: center;
+      background: rgba(18,18,24,0.82); backdrop-filter: blur(24px);
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 32px 90px -24px rgba(0,0,0,0.85);
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+      background: rgba(52,211,153,0.14); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.3);
+    }
+    h1 { margin: 16px 0 8px; font-size: 24px; letter-spacing: -0.03em; }
+    p { margin: 0 0 20px; color: rgba(255,255,255,0.62); font-size: 14px; line-height: 1.5; }
+    .code {
+      display: inline-block; margin: 4px 0 22px; padding: 12px 22px; border-radius: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 24px;
+      font-weight: 800; letter-spacing: .14em; background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .btn {
+      display: block; width: 100%; padding: 13px 16px; border: 0; border-radius: 16px;
+      font-size: 14.5px; font-weight: 700; cursor: pointer; text-decoration: none;
+      margin-bottom: 10px; transition: opacity .15s ease, transform .15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: #ff3366; color: #fff; }
+    .btn-ghost { background: rgba(255,255,255,0.08); color: #fff; }
+    .credit { margin-top: 14px; font-size: 11px; color: rgba(255,255,255,0.38); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">LIVE JAM</span>
+    <h1>Radio Albuquerque</h1>
+    <p>Вас пригласили слушать музыку вместе. Приложение сейчас откроется автоматически.</p>
+    <div id="codeBox" class="code">RA-XXXXXX</div>
+    <a id="openBtn" class="btn btn-primary" href="#">Открыть в Radio Albuquerque</a>
+    <button id="copyBtn" class="btn btn-ghost" type="button">Скопировать код</button>
+    <a class="btn btn-ghost" href="https://github.com/nikita20072115/radio-albuquerque/releases/latest">Скачать приложение</a>
+    <p class="credit">Rework of SoundCloud Mod (LazerProOk1) · powered by SoundCloud</p>
+  </main>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const raw = (params.get('code') || '').toUpperCase().replace(/[^A-Z0-9-]/g, '');
+    const m = raw.match(/RA-?([A-Z0-9]{6})/) || raw.match(/^([A-Z0-9]{6})$/);
+    const code = m ? 'RA-' + m[1] : '';
+    const box = document.getElementById('codeBox');
+    const openBtn = document.getElementById('openBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    if (code) {
+      box.textContent = code;
+      const deep = 'radio-albuquerque://join/' + code;
+      openBtn.href = deep;
+      copyBtn.onclick = async () => {
+        try { await navigator.clipboard.writeText(code); copyBtn.textContent = 'Скопировано!'; }
+        catch { copyBtn.textContent = code; }
+      };
+      setTimeout(() => { location.href = deep; }, 250);
+    } else {
+      box.textContent = 'Код не найден';
+      openBtn.style.display = 'none';
+      copyBtn.style.display = 'none';
+    }
+  </script>
+</body>
+</html>
