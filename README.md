@@ -1,2 +1,22 @@
-# radio-albuquerque
-Radio Albuquerque — rework of SoundCloud Mod (LazerProOk1) powered by SoundCloud
+# Radio Albuquerque
+
+**Radio Albuquerque** — это реворк десктопного клиента **[SoundCloud Mod](https://github.com/LazerProOk1/soundcloud_mod)** от **LazerProOk1**, работающий на базе **[SoundCloud](https://soundcloud.com)**.
+
+## Скачать
+
+Актуальный установщик для Windows всегда доступен в разделе **[Releases](https://github.com/nikita20072115/radio-albuquerque/releases/latest)**.
+
+При выходе новой версии приложение само предложит обновиться (кнопка **«Установить и перезапустить»**) с проверкой цифровой подписи.
+
+## Основные изменения относительно оригинала
+
+- **Совместное прослушивание (Listen Together)** с E2E-чатом, реакциями, очередью, синхронизацией громкости и отображением комнаты в Discord RPC.
+- **Синхронный автоперевод текстов песен** (RU ↔ EN и автоперевод других языков на RU/EN) с караоке-подсветкой.
+- **Ускоренная загрузка треков** и встроенная **диагностика сети** (проверка задержки до серверов и копирование отчёта с desktop.log).
+- **Настройки оптимизации в фоне** и выделения текста / меню «Копировать».
+- **Безопасная миграция** со старого SoundCloud Mod: ярлыки и старый бинарник очищаются, а логин, лайки, плейлисты и настройки сохраняются.
+
+## Благодарности
+
+- Оригинальный проект: [LazerProOk1/soundcloud_mod](https://github.com/LazerProOk1/soundcloud_mod)
+- Музыкальный сервис: [SoundCloud](https://soundcloud.com)
